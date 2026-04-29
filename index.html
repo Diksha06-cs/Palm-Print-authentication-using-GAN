@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PalmAuth - Secure Palm Print Authentication</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-hand-paper"></i>
+                <span>PalmAuth</span>
+            </div>
+            <nav class="nav">
+                <a href="#" onclick="showSection('home')" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" onclick="showSection('register')" class="nav-item">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Register</span>
+                </a>
+                <a href="#" onclick="showSection('login')" class="nav-item">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Login</span>
+                </a>
+                <a href="#" onclick="showSection('users')" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            <span class="gradient-text">PalmAuth</span>
+                            The Future of Secure Authentication
+                        </h1>
+                        <p class="hero-subtitle">AI-powered palm print recognition with enterprise-grade security</p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <div class="stat-number" data-target="99.9">99.9%</div>
+                                <div class="stat-label">Accuracy</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number" data-target="0.1">0.1s</div>
+                                <div class="stat-label">Response</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number" data-target="100K">100K+</div>
+                                <div class="stat-label">Users</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="glass-card pulse">
+                            <i class="fas fa-hand-paper fa-3x"></i>
+                            <div class="scan-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Register Section -->
+            <section id="register" class="section">
+                <div class="glass-card auth-card">
+                    <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+                    <form id="registerForm" class="auth-form">
+                        <div class="input-group">
+                            <input type="text" id="regUsername" placeholder="Username" required>
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="regEmail" placeholder="Email" required>
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="regPassword" placeholder="Password" required>
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="palm-capture">
+                            <video id="regVideo" autoplay muted playsinline></video>
+                            <canvas id="regCanvas" style="display:none;"></canvas>
+                            <button type="button" class="capture-btn" id="regCapture">
+                                <i class="fas fa-camera"></i>
+                                Capture Palm
+                            </button>
+                            <div id="regPalmPreview" class="palm-preview"></div>
+                        </div>
+                        <button type="submit" class="btn-primary btn-animated">
+                            <span>Register</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Login Section -->
+            <section id="login" class="section">
+                <div class="glass-card auth-card">
+                    <h2><i class="fas fa-sign-in-alt"></i> Sign In</h2>
+                    <form id="loginForm" class="auth-form">
+                        <div class="input-group">
+                            <input type="text" id="loginUsername" placeholder="Username" required>
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="loginPassword" placeholder="Password" required>
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="palm-capture">
+                            <video id="loginVideo" autoplay muted playsinline></video>
+                            <canvas id="loginCanvas" style="display:none;"></canvas>
+                            <button type="button" class="capture-btn" id="loginCapture">
+                                <i class="fas fa-camera"></i>
+                                Capture Palm
+                            </button>
+                            <div id="loginPalmPreview" class="palm-preview"></div>
+                        </div>
+                        <button type="submit" class="btn-primary btn-animated">
+                            <span>Login</span>
+                            <div class="btn-shimmer"></div>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users" class="section">
+                <div class="glass-card">
+                    <h2><i class="fas fa-users"></i> Registered Users</h2>
+                    <div id="usersList" class="users-grid">
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Alerts -->
+        <div id="alertContainer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
